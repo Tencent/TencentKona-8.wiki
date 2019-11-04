@@ -1,4 +1,5 @@
-Welcome to the TencentKona-8 wiki!
+![Tencent Kona](https://user-images.githubusercontent.com/56812395/68098779-b6481580-fef9-11e9-9b9c-68cf4ccc96a4.png)
+## Welcome to the TencentKona-8 wiki!
 ## Tencent Kona 8
 
 Tencent Kona is a no-cost, production-ready distribution of the Open Java Development Kit (OpenJDK). Tencent Kona served as the default JDK internally at Tencentyun for cloud computing and other Java applications.
