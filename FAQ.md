@@ -4,7 +4,7 @@
 Maintained by Tencent Internal JVM engineer teams, Long-term support(LTS) with quarterly updates. 
 
 
-- Q: How is Tencent Kona use in Tencent
+- Q: How is Tencent Kona used in Tencent
 
   A: Tencent Kona serves as the default JDK internally at Tencent Cloud for cloud computing and other Java applications.
 
