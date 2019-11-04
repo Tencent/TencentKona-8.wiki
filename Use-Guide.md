@@ -12,15 +12,15 @@ java -Xshare:off
 ### Java Flight Recorder (JFR)
 JFR is disabled by default. To use it, please refer to following steps
 #### Steps to Use Java Flight Recorder:
-- start up application with flag 
+- Start up application with flag 
 ```
 java -XX:+FlightRecorder
 ```
-- when application is running, use following command to start recording:
+- When application is running, use following command to start recording:
 ``` 
   jcmd <your_pid> JFR.start name=<record_name> filename=<dump_file_name>.jfr 
 ```
-- use following command to stop recording:
+- Use following command to stop recording:
 ```
   jcmd <your_pid> JFR.stop
 ```
