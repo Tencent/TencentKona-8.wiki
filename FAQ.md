@@ -10,7 +10,7 @@ Maintained by Tencent Internal JVM engineer teams, Long-term support(LTS) with q
 
 - Q: What is different between Tencent Kona and OpenJDK?
 
-  A: Tencent Kona is a distribution of OpenJDK, with extended features developed and maintained by Tencent. with Tencent Kona, user can get more advanced features and optimizations targeting at the best cloud-computing user& developer experience.
+  A: Tencent Kona is a distribution of OpenJDK, with extended features developed and maintained by Tencent. With Tencent Kona, user can get more advanced features and optimizations targeting at the best cloud-computing user& developer experience.
 
 
 - Q: What platform does Tencent Kona support?
