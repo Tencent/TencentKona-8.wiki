@@ -1,6 +1,6 @@
-## Installation TencentKona
+## Installation Tencent Kona
 
-Get TencentKona binary from [Releases](https://github.com/Tencent/TencentKona-8/releases), E.g. TencentKona-8.0.0-8u232.ga.x86_64.tar.gz
+Get Tencent Kona binary from [Releases](https://github.com/Tencent/TencentKona-8/releases), E.g. TencentKona-8.0.0-8u232.ga.x86_64.tar.gz
 ```
 cd <Install_Path>
 tar -xvf KonaJDK-8.0.0-8u232.ga.x86_64.tar.gz
@@ -9,7 +9,7 @@ export PATH=${JAVA_HOME}/bin:$PATH
 export CLASSPATH=.:${JAVA_HOME}/lib
 ```
 
-### Verify TencentKona Version
+### Verify Tencent Kona Version
 The output of java -version should like:
 ```
 bash#> java -version
