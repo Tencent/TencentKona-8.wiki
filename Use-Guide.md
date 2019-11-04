@@ -25,7 +25,7 @@ java -XX:+FlightRecorder
   jcmd <your_pid> JFR.stop
 ```
 #### JFR Data Handlding
-Please use java mission control (jmc) version 7.0+ for data analyze.
+Please use java mission control (jmc version > 7.0) for data analyze.
 
 #### More Information
 Please refer to Oracle's document for more detailed usage of JFR.
