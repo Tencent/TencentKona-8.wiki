@@ -3,7 +3,9 @@
 ## Tencent Kona 8
 
 ## English
-### Installation and User Guide
+### [Installation Guide](https://github.com/Tencent/TencentKona-8/wiki/Installation-Guide)
+### [Use Guide](https://github.com/Tencent/TencentKona-8/wiki/Use-Guide)
 
 ## 中文版
-### 安装及使用手册
+### [安装说明]()
+### [使用手册]()
