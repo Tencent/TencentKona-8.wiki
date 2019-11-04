@@ -4,7 +4,7 @@ Get Tencent Kona binary from [Releases](https://github.com/Tencent/TencentKona-8
 ```
 cd <Install_Path>
 tar -xvf TencentKona-8.0.0-232.x86_64.tar.gz
-export JAVA_HOME=<Install_Path>/TencentKona-8.0.0-232.ga
+export JAVA_HOME=<Install_Path>/TencentKona-8.0.0-232
 export PATH=${JAVA_HOME}/bin:$PATH
 export CLASSPATH=.:${JAVA_HOME}/lib
 ```
