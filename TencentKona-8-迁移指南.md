@@ -74,7 +74,7 @@
           </tr>
           <tr class="row12">
             <td class="column0 style8 s style10" rowspan="3">JVM核心与分析工具</td>
-            <td class="column1 style11 s style14" rowspan="2"><span style="color:#000000; font-family:'Arial'; font-size:14pt">GC - （PS，CMS，G1等算法）</span></td>
+            <td class="column1 style11 s style14" rowspan="2"><span style="color:#000000; font-family:'Arial'; font-size:14pt">GC（PS，CMS，G1等算法）</span></td>
             <td class="column2 style12 s"><span style="color:#000000; font-family:'Arial'; font-size:14pt">GC线程调度优化（默认开启）：GC并行线程通过Work Stealing进行负载均衡，减少GC停顿时间。</span></td>
             <td class="column3 style18 null"></td>
           </tr>
