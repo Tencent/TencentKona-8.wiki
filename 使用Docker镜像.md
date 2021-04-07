@@ -1,8 +1,8 @@
-### 1. 拉取docker镜像
+## 1. 拉取docker镜像
 
 `~# docker pull ccr.ccs.tencentyun.com/konajdk_repo/tencentkona_8`
 
-### 2. 查看本地image镜像,获取`IMAGE ID`
+## 2. 查看本地image镜像,获取`IMAGE ID`
 
 `~# docker images`
 
@@ -11,7 +11,8 @@
 EPOSITORY                                          TAG                 IMAGE ID            CREATED             SIZE
 ccr.ccs.tencentyun.com/konajdk_repo/tencentkona_8   latest            2c919957ca03        About an hour ago   313MB
 ```
-### 3. 验证Java版本
+
+## 3. 验证Java版本
 
 `~# docker run -it [IMAGE ID] java -version`
 
