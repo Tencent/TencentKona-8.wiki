@@ -175,8 +175,8 @@ KonaFiber中的sun.misc.VirutalThreads对应Loom中的jdk.internal.misc.VirtualT
     }
 ```
 
-### Loom差异
-KonaFiber的协程相关接口尽量保持为Loom的一个子集，以方便后续JDK版本升级、Loom版本的切换等操作。除了实现上的差异，这里主要描述API和功能上的差异；
+### KonaFiber和Loom间的差异
+KonaFiber的协程相关接口尽量保持为Loom的一个子集，以方便后续JDK版本升级、Loom版本的切换等操作。除了实现上的差异，这里主要描述API和功能上的与Loom的差异；
 -  不支持结构化并发-structured concurrency[4]；
 -  Continuation
     - 不支持嵌套的Continuation
