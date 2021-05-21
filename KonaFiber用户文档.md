@@ -50,10 +50,11 @@ VirtualThread：封装Continuation成为一个协程；作为Thread的子类加�
 VirtualThread不是public类，用户不能直接创建VirtualThread，需要通过Thread接口提供的Builder方法[API文档链接]。VirtualThread作为Thread的子类基本支持所有Thread的操作，start、join、sleep、interrupt等。应用代码中Thread的操作基本不用做大的修改。
 #### CarrierThread
 协程需要在运行时绑定一个线程作为承载，因此KonaFiber（与Loom相同）引入了CarrierThread的概念。协程在执行时被调度器调度到某一个CarrierThread上执行，这个动作成为Mount；在协程被切换出去后与carrierThread解除绑定（这个动作是Unmount），协程下一次执行时，调度器可以选择别的carrierThread执行。
+![Fiber1](https://user-images.githubusercontent.com/53162078/119075022-a97b0c00-ba22-11eb-8b32-ddb9de51f67b.png)
 
 ### 协程调度器
 协程调度器：java.util.concurrent.Executor类型；默认调度器实现为ForkJoinPool，有work stealing和动态扩展的能力；
-![enter image description here](/download/attachments/683486000/image-1619011571830.png?version=1&modificationDate=1619011571754&api=v2)
+![Fiber2](https://user-images.githubusercontent.com/53162078/119075037-b0098380-ba22-11eb-8ccf-c2000fd558e6.png)
 
 ## Java API
 [API文档链接]
