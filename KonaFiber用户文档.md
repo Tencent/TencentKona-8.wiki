@@ -57,7 +57,6 @@ VirtualThread不是public类，用户不能直接创建VirtualThread，需要通
 ![Fiber2](https://user-images.githubusercontent.com/53162078/119075037-b0098380-ba22-11eb-8ccf-c2000fd558e6.png)
 
 ## Java API
-[API文档链接]
 
 KonaFiber协程相关的接口在java.lang.Thread、sun.misc.VirtualThreads中：
 - Thread提供了创建协程的API，协程操作的接口都直接复用了线程的接口，包括start、join、sleep、interrupt等。
@@ -65,7 +64,7 @@ KonaFiber协程相关的接口在java.lang.Thread、sun.misc.VirtualThreads中�
     - 在Java应用中只需要将创建线程替换成创建协程，创建线程工厂替换成协程工厂，就可以将现有运行在线程上的代码运行到协程上。
 - VirtualThreads提供协程的挂起（park）、恢复（unpark）的操作接口，在调用前需要通过Thread.isVirtual()接口确定当前park/unpark的是协程还是线程。
 
-详细接口描述可以查看API，下面会给出常见的协程创建、使用API示例。
+详细接口描述可以查看[Java doc](https://github.com/Tencent/TencentKona-8/releases)，下面会给出常见的协程创建、使用API示例。
 ### Thread
 #### 创建、启动协程
 ##### startVirtualThread
