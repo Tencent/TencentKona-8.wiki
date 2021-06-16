@@ -31,3 +31,9 @@ Please use java mission control (jmc version > 7.0) for data analyze.
 
 #### More Information
 Please refer to Oracle's document for more detailed usage of JFR.
+
+### Optimized Work Stealing Threads
+OWST is enabled by default, User can disable it by following flag
+```
+java -XX:-UseOWSTTaskTerminator
+```
