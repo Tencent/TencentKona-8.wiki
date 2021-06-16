@@ -3,6 +3,7 @@ TencentKona-8 supports following features
 - Default CDS Archive for launch time speedup.
 - Java Flight Recorder for collecting diagnostic and profiling data of java application.
 - Optimized Work Stealing Threads
+- Parallel Full GC for G1
 - G1GC optimization
 
 ### Default CDS Archive
