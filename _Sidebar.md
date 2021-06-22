@@ -1,7 +1,7 @@
 
 ## English
 ### [Installation Guide](https://github.com/Tencent/TencentKona-8/wiki/Installation-Guide)
-### [Use Guide](https://github.com/Tencent/TencentKona-8/wiki/Use-Guide)
+### [Use Guide](https://github.com/Tencent/TencentKona-8/wiki/User-Guide)
 ### [FAQ](https://github.com/Tencent/TencentKona-8/wiki/FAQ)
 ### [Migration Guide](https://github.com/Tencent/TencentKona-8/wiki/TencentKona-8-%E8%BF%81%E7%A7%BB%E6%8C%87%E5%8D%97)
 ## 中文版
