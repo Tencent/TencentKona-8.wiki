@@ -3,7 +3,7 @@
 参考OpenJDK社区Loom项目（ https://github.com/openjdk/loom ）以及早期的Java协程原型实现[1]，在Kona JDK8中提供协程方案。协程方案相比Java原生线程，切换速度更快、占用内存更少，在保持原有Java同步编程模式的情况下，降低了线程创建、切换的开销，适用于高并发、IO密集的的业务场景。
 
 KonaFiber整体目标包括：
-- 兼容Loom的大部分API，保持后续可以无缝升级到OpenJDK的Loom协程方案；相关的API可以查看文档[]以及Loom的wiki [2]；
+- 兼容Loom的大部分API，保持后续可以无缝升级到OpenJDK的Loom协程方案；相关的API可以查看文档以及Loom的wiki [2]；
 - 实现类似JKU方案的有栈协程方案，相比Loom更侧重于协程切换效率
 
 从Java应用开发者的角度看，协程主要提供了三个概念：Continuation、VirtualThread、协程调度器
