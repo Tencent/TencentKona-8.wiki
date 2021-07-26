@@ -47,24 +47,22 @@ Yield可能存在失败的情况，yield成功返回true，失败则返回false�
 当yield失败，Continuation继续执行，在Loom/KonaFiber中这种情况称为Pin，当前线程被Continuation绑定了，两种失败条件消失后，再次yield可以成功。
 ### VirtualThread
 VirtualThread：封装Continuation成为一个协程；作为Thread的子类加上了状态、线程方法的协程实现（例如Thread.yield会被替换成协程切换）。
-VirtualThread不是public类，用户不能直接创建VirtualThread，需要通过Thread接口提供的Builder方法[API文档链接]。VirtualThread作为Thread的子类基本支持所有Thread的操作，start、join、sleep、interrupt等。应用代码中Thread的操作基本不用做大的修改。
+VirtualThread不是public类，用户不能直接创建VirtualThread，需要通过Thread接口提供的OfVirtual方法、startVirtualThread方法。VirtualThread作为Thread的子类基本支持所有Thread的操作，start、join、sleep、interrupt等。应用代码中Thread的操作基本不用做大的修改。
 #### CarrierThread
 协程需要在运行时绑定一个线程作为承载，因此KonaFiber（与Loom相同）引入了CarrierThread的概念。协程在执行时被调度器调度到某一个CarrierThread上执行，这个动作成为Mount；在协程被切换出去后与carrierThread解除绑定（这个动作是Unmount），协程下一次执行时，调度器可以选择别的carrierThread执行。
 ![Fiber1](https://user-images.githubusercontent.com/53162078/119075022-a97b0c00-ba22-11eb-8b32-ddb9de51f67b.png)
-
 ### 协程调度器
 协程调度器：java.util.concurrent.Executor类型；默认调度器实现为ForkJoinPool，有work stealing和动态扩展的能力；
 ![Fiber2](https://user-images.githubusercontent.com/53162078/119075037-b0098380-ba22-11eb-8ccf-c2000fd558e6.png)
 
 ## Java API
-
 KonaFiber协程相关的接口在java.lang.Thread、sun.misc.VirtualThreads中：
 - Thread提供了创建协程的API，协程操作的接口都直接复用了线程的接口，包括start、join、sleep、interrupt等。
     - VirtualThread不是public类，必须通过Thread类的Builder方法创建协程。
     - 在Java应用中只需要将创建线程替换成创建协程，创建线程工厂替换成协程工厂，就可以将现有运行在线程上的代码运行到协程上。
 - VirtualThreads提供协程的挂起（park）、恢复（unpark）的操作接口，在调用前需要通过Thread.isVirtual()接口确定当前park/unpark的是协程还是线程。
 
-详细接口描述可以查看[Java doc](https://github.com/Tencent/TencentKona-8/releases)，下面会给出常见的协程创建、使用API示例。
+详细接口描述可以查看API，下面会给出常见的协程创建、使用API示例。
 ### Thread
 #### 创建、启动协程
 ##### startVirtualThread
@@ -72,22 +70,17 @@ startVirtualThread在默认协程调度器上创建协程执行task任务。
 ```
 public static Thread startVirtualThread(Runnable task); 
 ```
-##### Thread.Builder创建协程
-使用Thread.Builder创建协程，指定协程执行的Runnable任务和调度器。同时可以指定协程的其它属性，例如group、是否允许ThreadLocal、是否继承ThreadLocal等。最后使用build返回一个Thread对象（实际是VirtualThread对象），或者使用start方法直接启动协程。
-- disallowThreadLocals，协程中不允许使用ThreadLocal，所有操作失效
-- inheritThreadLocals，协程会从启动的线程继承ThreadLocal
-- priority：对协程无效
-- daemon：对协程无效
+##### Thread.OfVirtual创建协程
+使用Thread.OfVirtual创建协程，指定协程执行的Runnable任务和调度器，使用start/unstarted返回一个Thread对象（实际是VirtualThread对象）。
+- allowSetThreadLocals()，配置协程是否使用ThreadLocal
+- inheritThreadLocals，配置协程是否继承ThreadLocal
 ```
-Thread.builder().virtual([Executor scheduler]).task(Runnable task)
+Thread.ofVirtual().scheduler([Executor scheduler])
     [name(String name [, int start])]
-    [group(ThreadGroup group)]
-    [disallowThreadLocals()]
-    [inheritThreadLocals()]
-    [daemon[boolean on]]
-    [priority(int priority)]
+    [allowSetThreadLocals(boolean allow)]
+    [inheritInheritableThreadLocals(boolean inherit)]
     [uncaughtExceptionHandler(UncaughtExceptionHandler ueh)]
-    build() | start();
+    unstarted(Runnable task) | start(Runnable task);
 ```
 
 协程创建用例：
@@ -101,22 +94,19 @@ Thread vt = Thread.startVirtualThread(() -> {
 vt.join();
 ```
 ##### 协程工厂
-也可以使用Thread.Builder创建协程工厂，区别是不需要指定Runnable task，最后调用factory方法。
+也可以使用Thread.OfVirtual创建协程工厂，区别是不需要指定Runnable task，最后调用factory方法。
 ```
-Thread.builder().virtual([Executor scheduler])
+Thread.ofVirtual().scheduler([Executor scheduler])
     [name(String name [, int start])]
-    [group(ThreadGroup group)]
-    [disallowThreadLocals()]
-    [inheritThreadLocals()]
-    [daemon[boolean on]]
-    [priority(int priority)]
+    [allowSetThreadLocals(boolean allow)]
+    [inheritInheritableThreadLocals(boolean inherit)]
     [uncaughtExceptionHandler(UncaughtExceptionHandler ueh)]
     factory();
 ```
 调用线程工厂，这个线程工厂创建的线程符合前面定义的属性。
 创建最多一万个协程的FixedThreadPool
 ```
-ThreadFactory factory = Thread.builder().name("my_vt", 0).virtual(scheduler).factory();
+ThreadFactory factory = Thread.ofVirtual().scheduler(scheduler).name("my_vt", 0).factory();
 ExecutorService executor = Executors.newFixedThreadPool(10000, factory);
 ```
 #### public final boolean isVirtual()
@@ -174,8 +164,8 @@ KonaFiber中的sun.misc.VirutalThreads对应Loom中的jdk.internal.misc.VirtualT
     }
 ```
 
-### KonaFiber和Loom间的差异
-KonaFiber的协程相关接口尽量保持为Loom的一个子集，以方便后续JDK版本升级、Loom版本的切换等操作。除了实现上的差异，这里主要描述API和功能上与Loom的差异；
+### Loom差异
+KonaFiber的协程相关接口尽量保持为Loom的一个子集，以方便后续JDK版本升级、Loom版本的切换等操作。除了实现上的差异，这里主要描述API和功能上的差异；
 -  不支持结构化并发-structured concurrency[4]；
 -  Continuation
     - 不支持嵌套的Continuation
@@ -185,7 +175,7 @@ KonaFiber的协程相关接口尽量保持为Loom的一个子集，以方便后�
 - 协程调度器
     - 不支持UnboundedScheduler
 - 其它
-    - Socket相关API的协程化改造不支持；主要通过Netty等异步网络框架和KonaFiber协同，参见Demo xxx
+    - Socket相关API的协程化改造不支持；主要通过Netty等异步网络框架和KonaFiber协同，参见Demo netty_stress_test
 
 ## Demo
 
