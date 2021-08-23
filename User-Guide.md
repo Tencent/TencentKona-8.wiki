@@ -38,3 +38,22 @@ OWST is enabled by default, User can disable it by following flag
 ```
 java -XX:-UseOWSTTaskTerminator
 ```
+
+### Application Class-Data Sharing
+Support Class-Data Sharing for application class loader
+#### Determining the classes to archive
+```
+java -Xshare:off -XX:+UseAppCDS -XX:DumpLoadedClassList=hello.lst -cp hello.jar HelloWorld
+```
+
+#### Creating the AppCDS archive
+```
+java -Xshare:dump -XX:+UseAppCDS -XX:SharedClassListFile=hello.lst -XX:SharedArchiveFile=hello.jsa -cp hello.jar
+```
+
+#### Using the AppCDS archive
+```
+java -Xshare:on -XX:+UseAppCDS -XX:SharedArchiveFile=hello.jsa -cp hello.jar HelloWorld
+```
+
+For more information, please refer to https://openjdk.java.net/jeps/310
