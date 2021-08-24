@@ -90,7 +90,7 @@
           <tr class="row15">
             <td class="column0 style15 s">JDK 基础库</td>
             <td class="column1 style16 s">基本密码算法</td>
-            <td class="column2 style17 s"><span style="color:#000000; font-family:'Arial'; font-size:14pt">内置JCA国密算法sm2/sm3/sm4支持，在KonaJDK中的API符合JCE CipherAPI的标准</span></td>
+            <td class="column2 style17 s"><span style="color:#000000; font-family:'Arial'; font-size:14pt">提供JCA国密算法sm2/sm3/sm4支持，在KonaJDK中的API符合JCE CipherAPI的标准</span></td>
             <td class="column3 style18 null"></td>
           </tr>
         </tbody>
