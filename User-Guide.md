@@ -59,7 +59,8 @@ java -Xshare:on -XX:+UseAppCDS -XX:SharedArchiveFile=hello.jsa -cp hello.jar Hel
 For more information, please refer to https://openjdk.java.net/jeps/310
 
 ### Asynchronous GC logging
-From JDK-8229517: Support for optional asynchronous/buffered logging
+From JDK-8229517: Support for optional asynchronous/buffered logging.
+
 Disabled by default. User can disable it by following flag
 ```
 java -XX:+UseAsyncGCLog
