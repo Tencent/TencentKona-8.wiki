@@ -21,7 +21,7 @@ OpenJDK 64-Bit Server VM (Tencent Kona 8.0.0) (build 25.232-b18, mixed mode, sha
 ## Use Docker
 ### 1. Get docker image
 
-`~# docker pull ccr.ccs.tencentyun.com/konajdk_repo/tencentkona_8`
+`~# docker pull konajdk/konajdk:8`
 
 ### 2. check local images, get `IMAGE ID`
 
@@ -29,8 +29,8 @@ OpenJDK 64-Bit Server VM (Tencent Kona 8.0.0) (build 25.232-b18, mixed mode, sha
 
 Output
 ```
-EPOSITORY                                          TAG                 IMAGE ID            CREATED             SIZE
-ccr.ccs.tencentyun.com/konajdk_repo/tencentkona_8   latest            2c919957ca03        About an hour ago   313MB
+REPOSITORY                                               TAG                      IMAGE ID            CREATED             SIZE
+konajdk/konajdk                                          8                        ebdd39f9e45f        2 hours ago         314MB
 ```
 
 ### 3. Verify Java version
@@ -39,7 +39,7 @@ ccr.ccs.tencentyun.com/konajdk_repo/tencentkona_8   latest            2c919957ca
 
 Output should contain "Tencent Kona"
 ```
-  openjdk version "1.8.0_272"
-  OpenJDK Runtime Environment (Tencent Kona 8.0.4) (build 1.8.0_272-b11)
-  OpenJDK 64-Bit Server VM (Tencent Kona 8.0.4) (build 25.272-b11, mixed mode, sharing)
+openjdk version "1.8.0_322"
+OpenJDK Runtime Environment (Tencent Kona 8.0.9) (build 1.8.0_322-b1)
+OpenJDK 64-Bit Server VM (Tencent Kona 8.0.9) (build 25.322-b1, mixed mode, sharing)
 ```
